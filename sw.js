@@ -1,5 +1,5 @@
 // オフライン用。つながるときは新しい版を取り、つながらないときは保存した版で開く
-const V = 'utaeditor-d33de6482a', FILES = ['./', './manifest.json', './js-yaml.min.js', './icon-180.png', './icon-192.png', './icon-512.png'];
+const V = 'utaeditor-c3800e4802', FILES = ['./', './manifest.json', './js-yaml.min.js', './icon-180.png', './icon-192.png', './icon-512.png'];
 addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('utaeditor-') && k !== V).map(k => caches.delete(k)))).then(() => clients.claim())));
 addEventListener('fetch', e => {
